@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BILIM TRACK | Цифрлық білім беру платформасы</title>
+<style>
+:root{--navy:#14243b;--blue:#315c9b;--sky:#eaf1fb;--gold:#e4b85c;--ink:#1c2b40;--muted:#64748b;--paper:#f6f8fc;--white:#fff;--line:#e3e9f2}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);font-family:Inter,Arial,sans-serif;color:var(--ink);line-height:1.55}
+header{background:linear-gradient(120deg,#14243b,#315c9b);color:white;padding:28px max(22px,calc((100% - 1160px)/2)) 34px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{font-size:23px;font-weight:800;letter-spacing:1px}.brand span{color:var(--gold)}nav{display:flex;gap:8px;flex-wrap:wrap}nav button{border:1px solid #ffffff55;background:#ffffff12;color:white;border-radius:22px;padding:9px 14px;cursor:pointer;font-size:13px}
+.hero{max-width:1160px;margin:36px auto 0}.eyebrow{color:#f0cf86;font-size:12px;letter-spacing:2px;text-transform:uppercase}.hero h1{font-size:clamp(30px,5vw,48px);line-height:1.12;max-width:760px;margin:12px 0}.hero p{max-width:730px;color:#e1e9f5;font-size:17px}.hero .cta{display:inline-block;margin-top:12px;background:var(--gold);color:#17263d;text-decoration:none;padding:12px 19px;border-radius:8px;font-weight:700}
+main{max-width:1160px;margin:28px auto;padding:0 20px}.section{display:none}.section.active{display:block}.section-title{margin:8px 0 18px}.section-title h2{font-size:27px;margin:0;color:var(--navy)}.section-title p{margin:5px 0;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.card{background:white;border:1px solid var(--line);border-radius:15px;padding:20px;box-shadow:0 5px 18px #172b4508}.card h3{margin:8px 0;color:var(--navy);font-size:18px}.card p{color:var(--muted);margin:7px 0}.ico{width:42px;height:42px;border-radius:12px;background:var(--sky);display:grid;place-items:center;font-size:21px}
+.tag{display:inline-block;background:#edf3fc;color:#315c9b;border-radius:20px;padding:4px 10px;font-size:12px;font-weight:700}.feature{background:white;border:1px solid var(--line);border-radius:16px;padding:22px;margin:18px 0}.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.step{background:#f4f7fc;border-radius:12px;padding:14px}.step b{display:block;color:var(--blue);margin-bottom:5px}.step small{color:var(--muted)}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}.toolbar input,.toolbar select{padding:11px 13px;border:1px solid var(--line);border-radius:9px;background:white;font:inherit}.toolbar input{flex:1;min-width:200px}
+button.primary{border:0;background:var(--blue);color:white;padding:11px 16px;border-radius:9px;font-weight:700;cursor:pointer}button.secondary{border:1px solid var(--line);background:white;color:var(--blue);padding:10px 14px;border-radius:9px;cursor:pointer}
+.lesson{display:grid;grid-template-columns:1.25fr .75fr;gap:18px}.lesson h3{color:var(--navy)}.quote{border-left:4px solid var(--gold);padding:10px 15px;background:#fff9eb;border-radius:0 9px 9px 0}
+.task{padding:16px 0;border-bottom:1px solid var(--line)}.task:last-child{border:0}.task label{display:block;font-weight:700;margin-bottom:8px}.task select{width:100%;padding:10px;border:1px solid var(--line);border-radius:8px}
+.progress{height:10px;background:#e8edf5;border-radius:10px;overflow:hidden}.progress span{display:block;height:100%;width:0;background:#3b8a70;transition:.3s}
+.notice{background:#fff8e8;border:1px solid #f1dfb7;color:#73551c;padding:13px 15px;border-radius:10px;font-size:13px;margin-top:18px}
+footer{text-align:center;color:var(--muted);padding:28px 16px;font-size:13px}
+@media(max-width:800px){.grid{grid-template-columns:1fr 1fr}.steps{grid-template-columns:1fr 1fr}.lesson{grid-template-columns:1fr}.top{align-items:flex-start;flex-direction:column}}
+@media(max-width:520px){.grid{grid-template-columns:1fr}.hero{margin-top:25px}.hero p{font-size:15px}header{padding-top:20px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="top"><div class="brand">BILIM <span>TRACK</span></div>
+ <nav>
+  <button onclick="show('home')">Басты бет</button><button onclick="show('lab')">Трансформация зертханасы</button><button onclick="show('library')">Кітапхана</button><button onclick="show('tasks')">Тапсырмалар</button><button onclick="show('progress')">Нәтиже</button>
+ </nav></div>
+ <div class="hero"><div class="eyebrow">Цифрлық білім беру платформасы</div>
+ <h1>Ғылыми білімді мектеп деңгейіне бейімдеу</h1>
+ <p>BILIM TRACK – ғылыми мазмұнды оқушының жас және танымдық ерекшеліктеріне сай қайта құрылымдап, оқу бағдарламасымен байланыстыруға арналған цифрлық білім беру жобасы.</p>
+ <a class="cta" href="#" onclick="show('lab');return false">Жобамен танысу →</a></div>
+</header>
+<main>
+<section id="home" class="section active">
+ <div class="section-title"><h2>Платформа мүмкіндіктері</h2><p>Оқу материалын меңгеру мен білім нәтижесін бақылауға арналған орта.</p></div>
+ <div class="grid">
+  <article class="card"><div class="ico">🎓</div><h3>Видеосабақтар</h3><p>Тақырыпты көрнекі әрі жүйелі түсіндіруге арналған оқу материалдары.</p></article>
+  <article class="card"><div class="ico">📚</div><h3>Электронды кітапхана</h3><p>Оқу мәтіндері, түсіндірмелер және қосымша материалдар.</p></article>
+  <article class="card"><div class="ico">🧩</div><h3>Практикалық тапсырмалар</h3><p>Түсіну, талдау және өз пікірін дәлелдеу дағдыларын дамыту.</p></article>
+  <article class="card"><div class="ico">🔎</div><h3>Іздеу жүйесі</h3><p>Қажетті тақырып пен оқу материалын жылдам табу.</p></article>
+  <article class="card"><div class="ico">📈</div><h3>Оқу прогресі</h3><p>Орындалған тапсырмалар мен оқу барысын белгілеу.</p></article>
+  <article class="card"><div class="ico">👩‍🏫</div><h3>Мұғалім кабинеті</h3><p>Оқу барысын бақылау және кері байланыс ұйымдастыруға арналған бөлім.</p></article>
+ </div>
+ <div class="feature"><span class="tag">Жобаның негізгі идеясы</span><h3>Ғылыми мазмұнды трансформациялау</h3><p>Ғылыми ақпаратты жай ғана қысқарту емес, оның негізгі мазмұны мен мәнін сақтай отырып, мектеп оқушысына түсінікті формада ұсыну.</p><button class="primary" onclick="show('lab')">Алгоритмді көру</button></div>
+</section>
+<section id="lab" class="section">
+ <div class="section-title"><h2>Трансформациялау зертханасы</h2><p>Ғылыми ақпаратты мектеп деңгейіне бейімдеудің кезеңдік моделі.</p></div>
+ <div class="feature"><div class="steps">
+  <div class="step"><b>01 · Іріктеу</b><small>Ғылыми тақырып пен негізгі мазмұнды анықтау.</small></div>
+  <div class="step"><b>02 · Жеңілдету</b><small>Күрделі ұғымдарды түсінікті тілмен қайта тұжырымдау.</small></div>
+  <div class="step"><b>03 · Сәйкестендіру</b><small>Жас ерекшелігі және оқу мақсаттарымен байланыстыру.</small></div>
+  <div class="step"><b>04 · Бағалау</b><small>Практикалық тапсырмалар мен критерийлер әзірлеу.</small></div>
+ </div></div>
+ <div class="lesson">
+  <article class="card"><span class="tag">Мысал · 8-сынып</span><h3>Роза Мұқанова – «Мәңгілік бала бейне»</h3>
+   <p><b>Ғылыми мазмұн:</b> шығарманың идеялық-тақырыптық сипаты, тарихи негізі, композициясы, кейіпкерлер жүйесі және көркемдік ерекшеліктері.</p>
+   <p><b>Мектеп деңгейіндегі мазмұн:</b> шығарма идеясын түсіну, кейіпкер бейнесін ашу, оқиғалар мен автор көзқарасын талдау, өз пікірін мәтінмен дәлелдеу.</p>
+   <div class="quote">Негізгі қағида: мазмұнның ғылыми мәні сақталады, ал оны түсіндіру тәсілі оқушы деңгейіне бейімделеді.</div>
+  </article>
+  <article class="card"><h3>Оқу мақсаттарымен байланысы</h3><p><b>8.1.2.1</b> – шығарманың идеясы мен пафосын ашу.</p><p><b>8.2.1.1</b> – композициялық құрылымын талдау.</p><p><b>8.2.3.1</b> – көркемдегіш құралдар мен автор стилін талдау.</p><p class="tag">Қазақ әдебиеті · 8-сынып</p></article>
+ </div>
+</section>
+<section id="library" class="section">
+ <div class="section-title"><h2>Электронды кітапхана</h2><p>Оқу материалдарын тақырып бойынша іздеу.</p></div>
+ <div class="toolbar"><input id="search" placeholder="Материал атауын іздеу..." oninput="filterLibrary()"></div>
+ <div class="grid" id="libraryGrid">
+  <article class="card item"><span class="tag">Көркем шығарма</span><h3>«Мәңгілік бала бейне»</h3><p>Роза Мұқанова. Шығарманың идеясы мен көркемдік әлеміне кіріспе.</p></article>
+  <article class="card item"><span class="tag">Әдеби талдау</span><h3>Кейіпкер бейнесі</h3><p>Кейіпкер мінезін, іс-әрекетін және авторлық бағалауды талдау.</p></article>
+  <article class="card item"><span class="tag">Тарихи контекст</span><h3>Шығарма және тарихи кезең</h3><p>Шығарма мазмұнын тарихи-әлеуметтік жағдаймен байланыстыру.</p></article>
+ </div>
+</section>
+<section id="tasks" class="section">
+ <div class="section-title"><h2>Практикалық тапсырмалар</h2><p>«Мәңгілік бала бейне» шығармасы бойынша оқу тапсырмалары.</p></div>
+ <div class="feature">
+  <div class="task"><label>1-деңгей · Түсіну. Шығарманың негізгі мәселесін таңдаңыз.</label><select id="q1"><option value="">Жауапты таңдаңыз</option><option value="1">Адам тағдыры мен тарихи қасірет</option><option value="0">Табиғат көрінісі мен саяхат</option></select></div>
+  <div class="task"><label>2-деңгей · Талдау. Шығарманы талдауда нені ескеру маңызды?</label><select id="q2"><option value="">Жауапты таңдаңыз</option><option value="1">Кейіпкер бейнесі, идеясы және тарихи контекст</option><option value="0">Тек шығарма көлемі</option></select></div>
+  <div class="task"><label>3-деңгей · Дәлелдеу. Өз пікіріңізді немен негіздеу қажет?</label><select id="q3"><option value="">Жауапты таңдаңыз</option><option value="1">Мәтіннен алынған дәйек пен талдаумен</option><option value="0">Тек жеке болжаммен</option></select></div>
+  <button class="primary" onclick="checkTasks()">Жауаптарды тексеру</button> <span id="feedback" aria-live="polite"></span>
+ </div>
+</section>
+<section id="progress" class="section">
+ <div class="section-title"><h2>Оқу нәтижесі</h2><p>Бұл демонстрациялық нұсқада тапсырма нәтижесі осы браузер сессиясында көрсетіледі.</p></div>
+ <div class="feature"><h3>Тапсырмалардың орындалуы</h3><div class="progress"><span id="bar"></span></div><p id="score">Әзірге тапсырма орындалған жоқ.</p><button class="secondary" onclick="show('tasks')">Тапсырмаларға өту</button></div>
+ <div class="notice">Ескерту: бұл – жобаның демонстрациялық прототипі. Оқушы аккаунттары, дерекқор, мұғалімнің нақты мониторингі және серверлік сақтау әзірге қосылмаған.</div>
+</section>
+<div class="notice">Демонстрациялық нұсқа: мазмұн мен интерфейс BILIM TRACK жобасының тұжырымдамасын көрсету үшін әзірленді. Платформа толық іске қосылған өндірістік жүйе болып саналмайды.</div>
+</main>
+<footer>BILIM TRACK · Ғылыми білімді мектеп деңгейіне бейімдеу жобасы</footer>
+<script>
+function show(id){document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active');window.scrollTo({top:0,behavior:'smooth'})}
+function filterLibrary(){let q=document.getElementById('search').value.toLowerCase();document.querySelectorAll('.item').forEach(c=>c.style.display=c.innerText.toLowerCase().includes(q)?'block':'none')}
+function checkTasks(){let ids=['q1','q2','q3'];let vals=ids.map(id=>document.getElementById(id).value);if(vals.some(v=>v==='')){document.getElementById('feedback').textContent=' Барлық сұраққа жауап беріңіз.';return}let n=vals.filter(v=>v==='1').length;document.getElementById('feedback').textContent=' Нәтиже: '+n+'/3';document.getElementById('bar').style.width=(n/3*100)+'%';document.getElementById('score').textContent='Дұрыс жауаптар: '+n+' / 3. Бұл тек демонстрациялық бағалау.'}
+</script>
+</body></html>
